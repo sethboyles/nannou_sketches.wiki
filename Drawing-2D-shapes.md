@@ -1,37 +1,86 @@
 https://docs.rs/nannou/0.9.0/nannou/draw/struct.Draw.html
 # Introduction
 
-In this tutorial we will be exploring drawing 2D shapes with nannou.  We will cover drawing basic lines, simple polygons (e.g. ellipses, rectangles, etc.), and more complex polygons (wherein you supply arbitrary vertexes to create almost whatever shape you'd like!)
+In this tutorial we will be exploring drawing 2D shapes with nannou.  We will cover drawing basic lines, simple polygons (e.g. ellipses, rectangles, etc.), and more complex polygons (wherein you supply arbitrary vertexes to create  whatever shape you'd like!)
 
-To begin with, we will need a Rust file to work with.  You can work with a file you already have, or copy the following into new file: 
-
-```
-# File contents here:
-
-
+To begin with, we will need a Nannou project file to work with.  Copy the following into new file: 
 
 ```
+use nannou::prelude::*;
 
-For the purposes of this tutorial, we will only be editing the `draw` function.
+fn main() {
+    nannou::sketch(view);
+}
 
+fn view(app: &App, frame: &Frame) {
+    // Prepare to draw.
+    let draw = app.draw();
 
-# Simple shapes
+    // Clear the background to purple.
+    draw.background().color(PLUM);
 
-To start with, we will try drawing an ellipse.  Inside your `draw` function, add the following:
+    // Draw a blue ellipse with default size and position.
+    draw.ellipse().color(STEELBLUE);
 
+    // Write to the window frame.
+    draw.to_frame(app, &frame).unwrap();
+}
 ```
-  draw.ellipse(10.0);
-```
 
-and run your file.  (if you haven't already, you will need to add this file to your Cargo.toml file)
+You can also find this file, and other useful examples, in the the [examples](https://github.com/nannou-org/nannou/tree/master/examples) directory of the Nannou source repository.
+
+
+# Drawing simple shapes
+
+Let's try running the file!  (if you haven't already, you will need to add this file to your Cargo.toml file)
 
 You should a new window with something that looks like this:
 
 **[insert ellipse image here]**
 
-Already we have a circle!  Drawing simple shapes is this easy with Nannou, and there is more we can do with our circle.  Let's try changing the color:
+As you can see, we are already rendering a circle on our canvas.  As you may have guessed, the line of code responsible for creating a circle is this the call to the `ellipse` method:
 
-``` 
+```
+draw.ellipse().color(STEELBLUE);
+```
+
+There are many ways we can alter our circle here.  Let's start with changing the size:
+
+```
+draw.ellipse().color(STEELBLUE)
+              .w(300.0)
+              .h(200.0);
+```
+
+The `w` function here changes the width of the ellipse to 300 pixels, and the `h` function also changes the height to 200.0 pixels. You should see what we would colloquially identify as an ellipse, a 'squashed' circle. 
+ 
+We can also change the position of our ellipse with the `x_y` method:
+
+```
+draw.ellipse().color(STEELBLUE)
+              .w(300.0)
+              .h(200.0)
+              .x_y(200.0, -100.0);
+```
+
+
+As you can see, we edit our ellipse by chaining together different methods which will change one or more properties of our shape.
+
+
+
+
+### Drawing a Square 
+Drawing a square or rectangle is similar to drawing an ellipse, but with some different methods.  Try this:
+
+```
+  draw.rect()
+      .x_y(50, 50)
+       
+      .color(RED)
+```
+
+
+
 
 
 Outline:
@@ -51,7 +100,7 @@ or
 draw.line().start(pt2(1.0, 1.0))
            .end(pt2(10.0, 1.0))
            .thickness(10.0)
-           .color(WHITE):w
-
+           .color(WHITE)
 ```
+
 1.  Transforming custom shapes and lines
