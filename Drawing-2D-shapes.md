@@ -118,6 +118,6 @@ In this tutorial, we learned about the four basic methods for drawing polygons w
 * [Quad](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/quad/struct.Quad.html)
 * [Tri](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/tri/struct.Tri.html)
 
-This is not the limit of 2D Drawing with Nannou.  In future tutorials, we will cover drawing simple lines, polylines, and complex polygons.  Happy coding!.
+This is not the limit of 2D Drawing with Nannou.  In future tutorials, we will cover drawing simple lines, polylines, and complex polygons.  Happy coding!
 
 
