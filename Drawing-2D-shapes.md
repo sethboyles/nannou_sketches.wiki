@@ -1,4 +1,3 @@
-https://docs.rs/nannou/0.9.0/nannou/draw/struct.Draw.html
 # Introduction
 
 In this tutorial we will be exploring drawing 2D shapes with Nannou.  We will cover drawing basic lines, simple polygons (e.g. ellipses, rectangles, etc.), and more complex polygons (where you can create whatever shape you'd like)!
@@ -68,9 +67,7 @@ As you can see, we edit our ellipse by chaining together different methods which
 
 There are several more methods we can use to build our ellipse. You can view the documentation for many of these methods [here](https://docs.rs/nannou/0.5.0/nannou/draw/struct.Drawing.html).
 
-
-
-### Drawing a Square 
+### Drawing Rectangles and Quadrilaterals 
 Drawing a square or rectangle uses the same builder pattern that drawing an ellipse does.  In fact, it's similar enough that you can swap out `ellipse` with `rect` in the example above to get a working example:
 
 ```
@@ -103,27 +100,24 @@ You should see the following:
 
 [**insert quad screenshot here**]
 
-Additionally, there is one more simple shape method: `tri`, for drawing triangles.  It behave similarly to `quad`, where you can supply your own coordinates to decide how the shape looks.  Try it out!
+The `pt2` method above will create a point object that represents a point in XY coordinate space, like a graph. Nannou's coordinate system places (0,0) at the center of the window. This is **not** like many other graphical creative coding frameworks, which place (0,0) at the upper-leftmost position of the window. 
+
+Note that while the `Drawing` builder objects for different shapes share many of the same builder methods, they do not share all of them.  Trying to use the method `points` on an instance of an `Drawing<Ellipse>`, for example, will raise an error.  
+
+### Drawing a Triangle
+Additionally, there is one more simple shape method: `tri`, for drawing triangles.  It behaves similarly to `quad`, where you can supply your own coordinates to decide how the shape looks.  Try it out!
+
+[**insert screenshot for tri here**]
+
+# Concluding Remarks
+
+In this tutorial, we learned about the four basic methods for drawing polygons with Nannou:
+ `draw.ellipse()`, `draw.rect()`, `draw.quad()`, and `draw.tri()`.  You can view the documentation for the different `Drawing` objects these return here:
+* [Ellipse](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/ellipse/struct.Ellipse.html)
+* [Rect](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/rect/struct.Rect.html)
+* [Quad](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/quad/struct.Quad.html)
+* [Tri](https://docs.rs/nannou/latest/nannou/draw/properties/primitive/tri/struct.Tri.html)
+
+This is not the limit of 2D Drawing with Nannou.  In future tutorials, we will cover drawing simple lines, polylines, and complex polygons.  Happy coding!.
 
 
-Outline:
-
-1.  File setup
-1.  Draw simple shape (ellipse, rect, lines, list of simple calls)
-1.  Draw custom shape and lines
-
-## Get a color
-`let rgba = srgba(1.0, 1.0, 1.0, 0.0)`
-
-or 
-
-## Drawing a line
-
-```
-draw.line().start(pt2(1.0, 1.0))
-           .end(pt2(10.0, 1.0))
-           .thickness(10.0)
-           .color(WHITE)
-```
-
-1.  Transforming custom shapes and lines
