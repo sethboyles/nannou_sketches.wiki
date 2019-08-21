@@ -109,7 +109,7 @@ Additionally, there is one more simple shape method: `tri`, for drawing triangle
 ![A triangle](./images/2d-shape-tri.png)
 
 ## Drawing Lines
-TODO
+Instead of drawing polygons, you may want to draw lines
 ## Drawing Custom Polygons
 TODO
 
